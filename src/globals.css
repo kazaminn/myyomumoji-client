@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  /* Surfaces */
+  --color-bg: theme(colors.white);
+  --color-surface: theme(colors.gray.50);
+  --color-border-main: theme(colors.gray.200);
+
+  /* Text */
+  --color-fg-body: theme(colors.gray.900);
+  --color-fg-muted: theme(colors.gray.600);
+
+  /* Action (minimal color) */
+  --color-primary: theme(colors.indigo.600);
+  --color-primary-hover: theme(colors.indigo.700);
+  --color-link: theme(colors.indigo.600);
+  --color-link-hover: theme(colors.indigo.700);
+
+  /* Focus */
+  --color-focus-ring: theme(colors.indigo.600);
+
+  /* Semantic (subtle) */
+  --color-success: theme(colors.emerald.600);
+  --color-success-bg: theme(colors.emerald.50);
+  --color-success-border: theme(colors.emerald.200);
+
+  --color-warning: theme(colors.amber.600);
+  --color-warning-bg: theme(colors.amber.50);
+  --color-warning-border: theme(colors.amber.200);
+
+  --color-danger: theme(colors.rose.600);
+  --color-danger-bg: theme(colors.rose.50);
+  --color-danger-border: theme(colors.rose.200);
+}
+
+:root[data-theme='dark'] {
+  --color-bg: theme(colors.gray.950);
+  --color-surface: theme(colors.gray.900);
+  --color-border-main: theme(colors.gray.800);
+
+  --color-fg-body: theme(colors.gray.100);
+  --color-fg-muted: theme(colors.gray.400);
+
+  --color-primary: theme(colors.indigo.500);
+  --color-primary-hover: theme(colors.indigo.400);
+  --color-link: theme(colors.indigo.500);
+  --color-link-hover: theme(colors.indigo.400);
+
+  --color-focus-ring: theme(colors.indigo.500);
+
+  --color-success: theme(colors.emerald.400);
+  --color-success-bg: theme(colors.emerald.950);
+  --color-success-border: theme(colors.emerald.800);
+
+  --color-warning: theme(colors.amber.400);
+  --color-warning-bg: theme(colors.amber.950);
+  --color-warning-border: theme(colors.amber.800);
+
+  --color-danger: theme(colors.rose.400);
+  --color-danger-bg: theme(colors.rose.950);
+  --color-danger-border: theme(colors.rose.800);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg: theme(colors.gray.950);
+    --color-surface: theme(colors.gray.900);
+    --color-border-main: theme(colors.gray.800);
+
+    --color-fg-body: theme(colors.gray.100);
+    --color-fg-muted: theme(colors.gray.400);
+
+    --color-primary: theme(colors.indigo.500);
+    --color-primary-hover: theme(colors.indigo.400);
+    --color-link: theme(colors.indigo.500);
+    --color-link-hover: theme(colors.indigo.400);
+
+    --color-focus-ring: theme(colors.indigo.500);
+
+    --color-success: theme(colors.emerald.400);
+    --color-success-bg: theme(colors.emerald.950);
+    --color-success-border: theme(colors.emerald.800);
+
+    --color-warning: theme(colors.amber.400);
+    --color-warning-bg: theme(colors.amber.950);
+    --color-warning-border: theme(colors.amber.800);
+
+    --color-danger: theme(colors.rose.400);
+    --color-danger-bg: theme(colors.rose.950);
+    --color-danger-border: theme(colors.rose.800);
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+  }
+
+  body {
+    @apply min-h-screen;
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  .focus-ring {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Reduced motion support */
+  /* DISABLED during dev phase. */
+  /* @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  } */
+}
