@@ -1,0 +1,110 @@
+import {
+  type ButtonRenderProps,
+  Button as RACButton,
+  type ButtonProps as RACButtonProps,
+} from 'react-aria-components';
+import { composeProps, resolveRenderPropsChildren, tv } from '@/lib/tv';
+import { focusRing } from '@/lib/variants';
+
+export interface ButtonProps extends RACButtonProps {
+  /** @default 'primary' */
+  variant?: 'primary' | 'secondary' | 'destructive' | 'outline' | 'quiet';
+}
+
+const button = tv({
+  extend: focusRing,
+  base: 'relative box-border inline-flex h-9 shrink-0 cursor-default items-center justify-center gap-2 rounded-lg border border-transparent px-3.5 py-0 text-center font-sans text-sm whitespace-nowrap transition [-webkit-tap-highlight-color:transparent] dark:border-main/10',
+  variants: {
+    variant: {
+      primary:
+        'pressed:bg-primary-pressed bg-primary text-white hover:bg-primary-hover',
+      secondary:
+        'hover:bg-hover pressed:bg-hover border-main/10 bg-surface text-body',
+      outline: 'hovered:bg-surface border border-main bg-transparent text-body',
+      destructive:
+        'pressed:bg-danger-pressed bg-danger-hover text-white hover:bg-danger-hover',
+      quiet:
+        'hover:bg-hover pressed:bg-hover border-0 bg-transparent text-body',
+    },
+    isDisabled: {
+      true: 'border-transparent bg-disabled text-disabled',
+    },
+    isPending: {
+      true: 'text-transparent',
+    },
+  },
+  defaultVariants: {
+    variant: 'primary',
+  },
+  compoundVariants: [
+    {
+      variant: 'quiet',
+      isDisabled: true,
+      class: 'bg-transparent',
+    },
+  ],
+});
+
+export function Button(props: ButtonProps) {
+  const { children, variant, ...rest } = props;
+
+  const renderContent = (
+    renderProps: ButtonRenderProps & { defaultChildren: React.ReactNode }
+  ) => {
+    const resolved = resolveRenderPropsChildren(children, renderProps);
+
+    const showSpinner = renderProps.isPending;
+
+    const spinnerStroke =
+      variant === 'secondary' || variant === 'quiet'
+        ? 'light-dark(black, white)'
+        : 'white';
+
+    return (
+      <>
+        {resolved}
+        {showSpinner && (
+          <span
+            aria-hidden
+            className="absolute inset-0 flex items-center justify-center"
+          >
+            <svg
+              className="h-4 w-4 animate-spin text-white"
+              viewBox="0 0 24 24"
+              stroke={spinnerStroke}
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+                strokeWidth="4"
+                fill="none"
+                className="opacity-25"
+              />
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+                strokeWidth="4"
+                strokeLinecap="round"
+                fill="none"
+                pathLength="100"
+                strokeDasharray="60 140"
+                strokeDashoffset="0"
+              />
+            </svg>
+          </span>
+        )}
+      </>
+    );
+  };
+
+  return (
+    <RACButton
+      {...rest}
+      className={composeProps(props.className, button({ variant }))}
+    >
+      {renderContent}
+    </RACButton>
+  );
+}
