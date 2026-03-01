@@ -1,9 +1,9 @@
 import {
   Button as RACButton,
+  type ButtonRenderProps,
   type ButtonProps as RACButtonProps,
-  composeRenderProps,
 } from 'react-aria-components';
-import { tv } from '@/lib/tv';
+import { tv, composeProps } from '@/lib/tv';
 import { focusRing } from '@/lib/variants';
 
 export interface ButtonProps extends RACButtonProps {
@@ -46,54 +46,68 @@ const button = tv({
 });
 
 export function Button(props: ButtonProps) {
+  const { children, variant, ...rest } = props;
+
+  const renderContent = (
+    renderProps: ButtonRenderProps & { defaultChildren: React.ReactNode }
+  ) => {
+    const resolved =
+      typeof children === 'function'
+        ? children(renderProps)
+        : (children ?? renderProps.defaultChildren);
+
+    const showSpinner = renderProps.isPending;
+
+    const spinnerStroke =
+      variant === 'secondary' || variant === 'quiet'
+        ? 'light-dark(black, white)'
+        : 'white';
+
+    return (
+      <>
+        {resolved}
+        {showSpinner && (
+          <span
+            aria-hidden
+            className="absolute inset-0 flex items-center justify-center"
+          >
+            <svg
+              className="h-4 w-4 animate-spin text-white"
+              viewBox="0 0 24 24"
+              stroke={spinnerStroke}
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+                strokeWidth="4"
+                fill="none"
+                className="opacity-25"
+              />
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+                strokeWidth="4"
+                strokeLinecap="round"
+                fill="none"
+                pathLength="100"
+                strokeDasharray="60 140"
+                strokeDashoffset="0"
+              />
+            </svg>
+          </span>
+        )}
+      </>
+    );
+  };
+
   return (
     <RACButton
-      {...props}
-      className={composeRenderProps(props.className, (className, renderProps) =>
-        button({ ...renderProps, variant: props.variant, className })
-      )}
+      {...rest}
+      className={composeProps(props.className, button({ variant }))}
     >
-      {composeRenderProps(props.children, (children, { isPending }) => (
-        <>
-          {children}
-          {isPending && (
-            <span
-              aria-hidden
-              className="absolute inset-0 flex items-center justify-center"
-            >
-              <svg
-                className="h-4 w-4 animate-spin text-white"
-                viewBox="0 0 24 24"
-                stroke={
-                  props.variant === 'secondary' || props.variant === 'quiet'
-                    ? 'light-dark(black, white)'
-                    : 'white'
-                }
-              >
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  strokeWidth="4"
-                  fill="none"
-                  className="opacity-25"
-                />
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="10"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                  fill="none"
-                  pathLength="100"
-                  strokeDasharray="60 140"
-                  strokeDashoffset="0"
-                />
-              </svg>
-            </span>
-          )}
-        </>
-      ))}
+      {renderContent}
     </RACButton>
   );
 }

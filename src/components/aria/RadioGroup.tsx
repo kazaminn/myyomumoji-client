@@ -1,12 +1,11 @@
-'use client';
 import React, { type ReactNode } from 'react';
 import {
   Radio as RACRadio,
   RadioGroup as RACRadioGroup,
   type RadioGroupProps as RACRadioGroupProps,
   type RadioProps,
+  type RadioRenderProps,
   type ValidationResult,
-  composeRenderProps,
 } from 'react-aria-components';
 import { Description, FieldError, Label } from '@/components/aria/Field';
 import { tv, composeProps } from '@/lib/tv';
@@ -57,20 +56,33 @@ const styles = tv({
 });
 
 export function Radio(props: RadioProps) {
+  const { children, ...rest } = props;
+
+  const renderContent = (
+    renderProps: RadioRenderProps & { defaultChildren: React.ReactNode }
+  ) => {
+    const resolved =
+      typeof children === 'function'
+        ? children(renderProps)
+        : (children ?? renderProps.defaultChildren);
+
+    return (
+      <>
+        <div className={styles(renderProps)} />
+        {resolved}
+      </>
+    );
+  };
+
   return (
     <RACRadio
-      {...props}
+      {...rest}
       className={composeProps(
         props.className,
         'group relative flex items-center gap-2 text-sm text-body transition [-webkit-tap-highlight-color:transparent] disabled:text-disabled dark:text-body dark:disabled:text-disabled forced-colors:disabled:text-[GrayText]'
       )}
     >
-      {composeRenderProps(props.children, (children, renderProps) => (
-        <>
-          <div className={styles(renderProps)} />
-          {children}
-        </>
-      ))}
+      {renderContent}
     </RACRadio>
   );
 }
