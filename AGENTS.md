@@ -7,7 +7,8 @@
 - 環境構築完了（Vite / Tailwind v4 / React Router / Vitest / Husky）
 - React Aria Starter Kit のコンポーネント色置換済み（kazaminn-ui デザイントークン適用）
 - ESLint の暗黙 any 型修正済み（eslint/typecheck は現在 disabled）
-- API（サーバー側）は完成済み
+- API（サーバー側）は完成済み:
+  - APIの叩き方は `docs\how-to-use-api.md` を参照すること
 - ルーティング設定済み: `/`, `/create`, `/p/:id`, `/demo`
 
 ## リポジトリ構成の把握
