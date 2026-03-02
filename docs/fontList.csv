@@ -1,0 +1,32 @@
+OS,Category,Font Name,CSS font-family例,Notes
+Windows,System UI (Sans),Yu Gothic UI,"'Yu Gothic UI','Yu Gothic','YuGothic','游ゴシック',sans-serif",Windows 10/11系のUI寄り
+Windows,Gothic,游ゴシック,"'Yu Gothic','YuGothic','游ゴシック',sans-serif",本文用に選ばれやすい
+Windows,Mincho,游明朝,"'Yu Mincho','YuMincho','游明朝',serif",本文（明朝）枠
+Windows,System UI (Sans),Meiryo UI,"'Meiryo UI','Meiryo','メイリオ',sans-serif",環境によって残っている/互換狙い
+Windows,Gothic,メイリオ,"'Meiryo','メイリオ',sans-serif",旧来Windowsで普及
+Windows,Gothic,MS UI Gothic,"'MS UI Gothic','ＭＳ Ｐゴシック','MS PGothic','ＭＳ ゴシック','MS Gothic',sans-serif",古いUI互換
+Windows,Gothic,MS PGothic,"'MS PGothic','ＭＳ Ｐゴシック','MS Gothic','ＭＳ ゴシック',sans-serif",古いWeb/業務PDF互換
+Windows,Gothic,MS Gothic,"'MS Gothic','ＭＳ ゴシック',sans-serif",古い等幅/ビットマップ系用途が残る
+Windows,Mincho,MS PMincho,"'MS PMincho','ＭＳ Ｐ明朝','MS Mincho','ＭＳ 明朝',serif",古い文書互換
+Windows,Mincho,MS Mincho,"'MS Mincho','ＭＳ 明朝',serif",古い文書互換
+Windows,Gothic,BIZ UDゴシック,"'BIZ UD Gothic','BIZ UDGothic','BIZ UDPGothic',sans-serif",UD系（Office/OS構成で搭載）
+Windows,Mincho,BIZ UD明朝,"'BIZ UD Mincho','BIZ UDMincho','BIZ UDPMincho',serif",UD系（Office/OS構成で搭載）
+Windows,Education,UD デジタル 教科書体,"'UD Digi Kyokasho','UD Digi Kyokasho NK','UD Digi Kyokasho NP',sans-serif",端末によって搭載差あり
+macOS,System Sans,Hiragino Sans,"'Hiragino Sans','Hiragino Kaku Gothic ProN',sans-serif",Apple日本語Sansの基準 :contentReference[oaicite:3]{index=3}
+macOS,System Serif,Hiragino Mincho ProN,"'Hiragino Mincho ProN','Hiragino Mincho Pro',serif",Apple日本語Serif枠 :contentReference[oaicite:4]{index=4}
+macOS,Rounded,Hiragino Maru Gothic ProN,"'Hiragino Maru Gothic ProN','Hiragino Maru Gothic Pro',sans-serif",丸ゴの定番 :contentReference[oaicite:5]{index=5}
+macOS,Gothic,游ゴシック,"'Yu Gothic','YuGothic','游ゴシック',sans-serif",Microsoft系との往復にも便利
+macOS,Mincho,游明朝,"'Yu Mincho','YuMincho','游明朝',serif",Microsoft系との往復にも便利
+macOS,Legacy Gothic,Osaka,"'Osaka',sans-serif",古いMac由来（環境差あり）
+macOS,Emoji,Apple Color Emoji,"'Apple Color Emoji'",絵文字（必要なら分離）
+iOS,System (Recommended),system-ui,"system-ui,-apple-system,'Hiragino Sans',sans-serif",iOSはsystem-uiが基本（日本語部分はヒラギノ系にフォールバックしやすい）
+iOS,System Sans,Hiragino Sans,"'Hiragino Sans',sans-serif",Apple日本語Sansの基準 :contentReference[oaicite:6]{index=6}
+iOS,System Serif,Hiragino Mincho,"'Hiragino Mincho ProN','Hiragino Mincho Pro','Hiragino Mincho',serif",Apple日本語Serif枠 :contentReference[oaicite:7]{index=7}
+iOS,Rounded,Hiragino Maru Gothic ProN,"'Hiragino Maru Gothic ProN','Hiragino Maru Gothic Pro',sans-serif",端末/OSで見え方差はあり得る
+iOS,Emoji,Apple Color Emoji,"'Apple Color Emoji'",絵文字（必要なら分離）
+Android,System Sans,Roboto + Noto fallback,"Roboto,'Noto Sans JP','Noto Sans CJK JP',sans-serif",基本はRoboto＋日本語はNoto系に落ちやすい :contentReference[oaicite:8]{index=8}
+Android,Gothic,Noto Sans CJK JP,"'Noto Sans CJK JP','Noto Sans JP',sans-serif",端末/OSビルドで名称差あり :contentReference[oaicite:9]{index=9}
+Android,Gothic,Noto Sans JP,"'Noto Sans JP','Noto Sans CJK JP',sans-serif",Google Fonts名でもよく使う :contentReference[oaicite:10]{index=10}
+Android,Mincho,Noto Serif CJK JP,"'Noto Serif CJK JP','Noto Serif JP',serif",端末依存（明朝枠） :contentReference[oaicite:11]{index=11}
+Android,Mincho,Noto Serif JP,"'Noto Serif JP','Noto Serif CJK JP',serif",Google Fonts名でもよく使う :contentReference[oaicite:12]{index=12}
+Android,Legacy,Droid Sans Japanese,"'Droid Sans Japanese','Noto Sans JP',sans-serif",古い端末で見かけることがある（プリセット互換用）
