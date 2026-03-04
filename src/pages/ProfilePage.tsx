@@ -3,14 +3,15 @@ import { Link, useParams } from "react-router-dom";
 import { Copy, Download, Plus, Share2 } from "lucide-react";
 import { Button } from "@/components/aria/Button";
 import { CardPreview } from "@/components/ui/CardPreview";
-import { getProfile, type ProfileData } from "@/api/profiles";
+import { getProfile } from "@/api/profiles";
 import { ApiError } from "@/api/http";
 import { queue } from "@/components/aria/Toast";
 import { fontPresets } from "@/domain/presets/typographyPresets";
+import type { ProfileResponse } from "@/types/profile";
 
 export default function ProfilePage() {
   const { id } = useParams<{ id: string }>();
-  const [profile, setProfile] = useState<ProfileData | null>(null);
+  const [profile, setProfile] = useState<ProfileResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -97,7 +98,7 @@ export default function ProfilePage() {
   }
 
   const { preferences, nickname } = profile;
-  const publicUrl = `${window.location.origin}/p/${profile.id}`;
+  const publicUrl = profile.metadata.publicUrl;
 
   // フォント表示名を推定
   const fontDisplayName =
@@ -130,13 +131,13 @@ export default function ProfilePage() {
             <span className="text-[10px] font-semibold tracking-wide text-muted">
               ID
             </span>
-            <div className="font-mono text-base font-bold text-body">
-              {profile.id}
-            </div>
+              <div className="font-mono text-base font-bold text-body">
+              {profile.profileId}
+              </div>
           </div>
           <Button
             variant="secondary"
-            onPress={() => handleCopy(profile.id, "ID")}
+            onPress={() => handleCopy(profile.profileId, "ID")}
           >
             <Copy className="h-3.5 w-3.5" />
             IDをコピー

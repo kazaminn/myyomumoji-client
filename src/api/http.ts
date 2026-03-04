@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_BASE as string;
+const API_BASE = import.meta.env.VITE_API_BASE as string | undefined;
 
 export class ApiError extends Error {
   status: number;
@@ -34,10 +34,30 @@ interface ApiErrorResponse {
 
 type ApiResponse<T> = ApiSuccessResponse<T> | ApiErrorResponse;
 
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+function isApiResponse<T>(body: unknown): body is ApiResponse<T> {
+  if (!isObject(body) || typeof body.success !== "boolean") {
+    return false;
+  }
+
+  if (body.success === true) {
+    return "data" in body;
+  }
+
+  return isObject(body.error) && typeof body.error.code === "string";
+}
+
 export async function fetchJson<T>(
   path: string,
   init?: RequestInit,
 ): Promise<T> {
+  if (!API_BASE) {
+    throw new ApiError(500, "MISSING_API_BASE");
+  }
+
   const url = `${API_BASE}${path}`;
   const res = await fetch(url, {
     ...init,
@@ -47,13 +67,17 @@ export async function fetchJson<T>(
     },
   });
 
-  const body = (await res.json()) as ApiResponse<T>;
+  const body: unknown = await res.json().catch(() => null);
 
-  if (!body.success) {
+  if (!isApiResponse<T>(body)) {
+    throw new ApiError(res.status, "INVALID_RESPONSE_FORMAT");
+  }
+
+  if (!res.ok || !body.success) {
     throw new ApiError(
       res.status,
-      body.error.code,
-      body.error.details,
+      body.success ? "HTTP_ERROR" : body.error.code,
+      body.success ? undefined : body.error.details,
     );
   }
 

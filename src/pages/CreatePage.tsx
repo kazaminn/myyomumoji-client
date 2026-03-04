@@ -40,7 +40,7 @@ export default function CreatePage() {
       try {
         const result = await createProfile(payload);
         queue.add({ title: "カードを作成しました" }, { timeout: 3000 });
-        navigate(`/p/${result.id}`);
+        navigate(`/p/${result.profileId}`);
       } catch (err) {
         if (err instanceof ApiError) {
           queue.add({
