@@ -1,0 +1,4 @@
+/* Toast view transition styles */
+::view-transition-group(.toast) {
+  animation-duration: 0.3s;
+}
