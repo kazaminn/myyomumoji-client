@@ -1,9 +1,9 @@
 import {
-  Button as RACButton,
   type ButtonRenderProps,
+  Button as RACButton,
   type ButtonProps as RACButtonProps,
 } from 'react-aria-components';
-import { tv, composeProps } from '@/lib/tv';
+import { composeProps, resolveRenderPropsChildren, tv } from '@/lib/tv';
 import { focusRing } from '@/lib/variants';
 
 export interface ButtonProps extends RACButtonProps {
@@ -27,7 +27,7 @@ const button = tv({
         'hover:bg-hover pressed:bg-hover border-0 bg-transparent text-body',
     },
     isDisabled: {
-      true: 'border-transparent bg-disabled text-disabled forced-colors:text-[GrayText]',
+      true: 'border-transparent bg-disabled text-disabled',
     },
     isPending: {
       true: 'text-transparent',
@@ -51,10 +51,7 @@ export function Button(props: ButtonProps) {
   const renderContent = (
     renderProps: ButtonRenderProps & { defaultChildren: React.ReactNode }
   ) => {
-    const resolved =
-      typeof children === 'function'
-        ? children(renderProps)
-        : (children ?? renderProps.defaultChildren);
+    const resolved = resolveRenderPropsChildren(children, renderProps);
 
     const showSpinner = renderProps.isPending;
 

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import {
   Slider as AriaSlider,
   type SliderProps as AriaSliderProps,
@@ -6,7 +7,7 @@ import {
   SliderTrack,
 } from 'react-aria-components';
 import { Label } from '@/components/aria/Field';
-import { tv, composeProps } from '@/lib/tv';
+import { composeProps, tv } from '@/lib/tv';
 import { focusRing } from '@/lib/variants';
 
 const trackStyles = tv({
@@ -17,8 +18,8 @@ const trackStyles = tv({
       vertical: 'ml-[50%] h-full w-1.5 -translate-x-[50%]',
     },
     isDisabled: {
-      false: 'bg-disabled dark:bg-surface forced-colors:bg-[ButtonBorder]',
-      true: 'bg-hover dark:bg-surface forced-colors:bg-[ButtonBorder]',
+      false: 'bg-disabled dark:bg-surface',
+      true: 'bg-hover dark:bg-surface',
     },
   },
 });
@@ -27,13 +28,13 @@ const fillStyles = tv({
   base: 'absolute rounded-full',
   variants: {
     orientation: {
-      horizontal: 'start-(--start,0) h-1.5 w-(--size)',
+      horizontal: 'inset-s-(--start,0) h-1.5 w-(--size)',
       vertical:
         'bottom-(--start,0) ml-[50%] h-(--size) w-1.5 -translate-x-[50%]',
     },
     isDisabled: {
-      false: 'bg-primary forced-colors:bg-[Highlight]',
-      true: 'dark:bg-hover bg-disabled forced-colors:bg-[GrayText]',
+      false: 'bg-primary',
+      true: 'dark:bg-hover bg-disabled',
     },
   },
 });
@@ -43,10 +44,10 @@ const thumbStyles = tv({
   base: 'h-4.5 w-4.5 rounded-full border border-main bg-surface group-orientation-horizontal:mt-5 group-orientation-vertical:ml-2.5 dark:border-main dark:bg-base',
   variants: {
     isDragging: {
-      true: 'dark:bg-hover bg-surface forced-colors:bg-[ButtonBorder]',
+      true: 'dark:bg-hover bg-surface',
     },
     isDisabled: {
-      true: 'border-main dark:border-main forced-colors:border-[GrayText]',
+      true: 'border-main dark:border-main',
     },
   },
 });
@@ -55,6 +56,11 @@ export interface SliderProps<T> extends AriaSliderProps<T> {
   label?: string;
   thumbLabels?: string[];
 }
+
+type SliderFillStyle = CSSProperties & {
+  '--size'?: string;
+  '--start'?: string;
+};
 
 export function Slider<T extends number | number[]>({
   label,
@@ -69,7 +75,7 @@ export function Slider<T extends number | number[]>({
         'grid-cols-[1fr_auto] flex-col items-center gap-2 font-sans orientation-horizontal:grid orientation-horizontal:w-64 orientation-horizontal:max-w-[calc(100%-10px)] orientation-vertical:flex'
       )}
     >
-      <Label>{label}</Label>
+      {label && <Label>{label}</Label>}
       <SliderOutput className="dark:text-subtle text-sm text-muted orientation-vertical:hidden">
         {({ state }) =>
           state.values.map((_, i) => state.getThumbValueLabel(i)).join(' – ')
@@ -84,8 +90,9 @@ export function Slider<T extends number | number[]>({
               <div
                 className={fillStyles(renderProps)}
                 style={
-                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                  { '--size': state.getThumbPercent(0) * 100 + '%' } as any
+                  {
+                    '--size': state.getThumbPercent(0) * 100 + '%',
+                  } as SliderFillStyle
                 }
               />
             ) : state.values.length === 2 ? (
@@ -99,13 +106,13 @@ export function Slider<T extends number | number[]>({
                       (state.getThumbPercent(1) - state.getThumbPercent(0)) *
                         100 +
                       '%',
-                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                  } as any
+                  } as SliderFillStyle
                 }
               />
             ) : null}
             {state.values.map((_, i) => (
               <SliderThumb
+                // eslint-disable-next-line react/no-array-index-key
                 key={i}
                 index={i}
                 aria-label={thumbLabels?.[i]}

@@ -8,7 +8,7 @@ import {
   DisclosureStateContext,
   Heading,
 } from 'react-aria-components';
-import { tv, composeProps } from '@/lib/tv';
+import { composeProps, tv } from '@/lib/tv';
 import { Button } from './Button';
 
 const disclosure = tv({
@@ -22,7 +22,7 @@ const chevron = tv({
       true: 'rotate-90 transform',
     },
     isDisabled: {
-      true: 'text-disabled dark:text-disabled forced-colors:text-[GrayText]',
+      true: 'text-disabled dark:text-disabled',
     },
   },
 });

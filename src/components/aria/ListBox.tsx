@@ -1,19 +1,18 @@
-'use client';
 import React from 'react';
 import { Check } from 'lucide-react';
 import {
   ListBox as AriaListBox,
   ListBoxItem as AriaListBoxItem,
-  type ListBoxItemRenderProps,
   type ListBoxProps as AriaListBoxProps,
   Collection,
   Header,
   type ListBoxItemProps,
+  type ListBoxItemRenderProps,
   ListBoxSection,
   type SectionProps,
 } from 'react-aria-components';
-import { composeProps } from '@/lib/tv';
-import { itemStyles, dropdownItemStyles } from '@/lib/variants';
+import { composeProps, resolveRenderPropsChildren } from '@/lib/tv';
+import { dropdownItemStyles, itemStyles } from '@/lib/variants';
 
 type ListBoxProps<T> = Omit<AriaListBoxProps<T>, 'layout' | 'orientation'>;
 
@@ -43,15 +42,12 @@ export function ListBoxItem(props: ListBoxItemProps) {
   const renderContent = (
     renderProps: ListBoxItemRenderProps & { defaultChildren: React.ReactNode }
   ) => {
-    const resolved =
-      typeof children === 'function'
-        ? children(renderProps)
-        : (children ?? renderProps.defaultChildren);
+    const resolved = resolveRenderPropsChildren(children, renderProps);
 
     return (
       <>
         {resolved}
-        <div className="absolute right-4 bottom-0 left-4 hidden h-px bg-base/20 forced-colors:bg-[HighlightText] [.group[data-selected]:has(+[data-selected])_&]:block" />
+        <div className="absolute right-4 bottom-0 left-4 hidden h-px bg-base/20 [.group[data-selected]:has(+[data-selected])_&]:block" />
       </>
     );
   };
@@ -72,10 +68,7 @@ export function DropdownItem(props: ListBoxItemProps) {
   const renderContent = (
     renderProps: ListBoxItemRenderProps & { defaultChildren: React.ReactNode }
   ) => {
-    const resolved =
-      typeof children === 'function'
-        ? children(renderProps)
-        : (children ?? renderProps.defaultChildren);
+    const resolved = resolveRenderPropsChildren(children, renderProps);
 
     return (
       <>
@@ -102,8 +95,7 @@ export function DropdownItem(props: ListBoxItemProps) {
 
 export interface DropdownSectionProps<T> extends SectionProps<T> {
   title?: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  items?: any;
+  items?: Iterable<T>;
 }
 
 export function DropdownSection<T extends object>(

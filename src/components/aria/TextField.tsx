@@ -1,13 +1,11 @@
-'use client';
-import React from 'react';
 import {
   TextField as AriaTextField,
   type TextFieldProps as AriaTextFieldProps,
   type ValidationResult,
 } from 'react-aria-components';
 import { Description, FieldError, Input, Label } from '@/components/aria/Field';
-import { tv, composeProps } from '@/lib/tv';
-import { focusRing, fieldBorderStyles } from '@/lib/variants';
+import { composeProps, tv } from '@/lib/tv';
+import { fieldBorderStyles, focusRing } from '@/lib/variants';
 
 const inputStyles = tv({
   extend: focusRing,
@@ -40,7 +38,7 @@ export function TextField({
       {label && <Label>{label}</Label>}
       <Input className={inputStyles} />
       {description && <Description>{description}</Description>}
-      <FieldError>{errorMessage}</FieldError>
+      {errorMessage && <FieldError>{errorMessage}</FieldError>}
     </AriaTextField>
   );
 }
