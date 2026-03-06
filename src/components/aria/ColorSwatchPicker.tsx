@@ -4,7 +4,7 @@ import {
   type ColorSwatchPickerItemProps,
   type ColorSwatchPickerProps,
 } from 'react-aria-components';
-import { tv, composeProps } from '@/lib/tv';
+import { composeProps, tv } from '@/lib/tv';
 import { focusRing } from '@/lib/variants';
 import { ColorSwatch } from './ColorSwatch';
 

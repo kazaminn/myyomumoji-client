@@ -1,5 +1,3 @@
-'use client';
-import React from 'react';
 import { SearchIcon, XIcon } from 'lucide-react';
 import {
   SearchField as AriaSearchField,
@@ -36,7 +34,7 @@ export function SearchField({
       <FieldGroup>
         <SearchIcon
           aria-hidden
-          className="dark:text-subtle ml-2 h-4 w-4 text-muted group-disabled:text-disabled dark:group-disabled:text-disabled forced-colors:text-[ButtonText] forced-colors:group-disabled:text-[GrayText]"
+          className="dark:text-subtle ml-2 h-4 w-4 text-muted group-disabled:text-disabled dark:group-disabled:text-disabled"
         />
         <Input
           placeholder={placeholder}
@@ -47,7 +45,7 @@ export function SearchField({
         </FieldButton>
       </FieldGroup>
       {description && <Description>{description}</Description>}
-      <FieldError>{errorMessage}</FieldError>
+      {errorMessage && <FieldError>{errorMessage}</FieldError>}
     </AriaSearchField>
   );
 }

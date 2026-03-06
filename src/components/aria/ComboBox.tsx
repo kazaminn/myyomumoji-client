@@ -1,9 +1,9 @@
-'use client';
-import React from 'react';
+import React, { useContext } from 'react';
 import { ChevronDown } from 'lucide-react';
 import {
   ComboBox as AriaComboBox,
   type ComboBoxProps as AriaComboBoxProps,
+  ComboBoxStateContext,
   ListBox,
   type ListBoxItemProps,
   type ValidationResult,
@@ -43,6 +43,9 @@ export function ComboBox<T extends object>({
   items,
   ...props
 }: ComboBoxProps<T>) {
+  const state = useContext(ComboBoxStateContext);
+  const isSelected = state?.selectedKey != null;
+
   return (
     <AriaComboBox
       {...props}
@@ -51,15 +54,18 @@ export function ComboBox<T extends object>({
         'group flex flex-col gap-1 font-sans'
       )}
     >
-      <Label>{label}</Label>
+      {label && <Label>{label}</Label>}
       <FieldGroup>
-        <Input className="ps-3 pe-1" />
+        <Input
+          data-selected={isSelected || undefined}
+          className="data-[selected]:text-heading selected:text-heading ps-3 pe-1"
+        />
         <FieldButton className="mr-1 w-6 outline-offset-0">
           <ChevronDown aria-hidden className="h-4 w-4" />
         </FieldButton>
       </FieldGroup>
       {description && <Description>{description}</Description>}
-      <FieldError>{errorMessage}</FieldError>
+      {errorMessage && <FieldError>{errorMessage}</FieldError>}
       <Popover className="w-(--trigger-width)">
         <ListBox
           items={items}

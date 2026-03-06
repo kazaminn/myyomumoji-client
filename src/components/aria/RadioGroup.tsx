@@ -8,7 +8,7 @@ import {
   type ValidationResult,
 } from 'react-aria-components';
 import { Description, FieldError, Label } from '@/components/aria/Field';
-import { tv, composeProps } from '@/lib/tv';
+import { composeProps, resolveRenderPropsChildren, tv } from '@/lib/tv';
 import { focusRing } from '@/lib/variants';
 
 export interface RadioGroupProps extends Omit<RACRadioGroupProps, 'children'> {
@@ -27,12 +27,12 @@ export function RadioGroup(props: RadioGroupProps) {
         'group flex flex-col gap-2 font-sans'
       )}
     >
-      <Label>{props.label}</Label>
+      {props.label && <Label>{props.label}</Label>}
       <div className="flex gap-2 group-orientation-horizontal:gap-4 group-orientation-vertical:flex-col">
         {props.children}
       </div>
       {props.description && <Description>{props.description}</Description>}
-      <FieldError>{props.errorMessage}</FieldError>
+      {props.errorMessage && <FieldError>{props.errorMessage}</FieldError>}
     </RACRadioGroup>
   );
 }
@@ -42,15 +42,14 @@ const styles = tv({
   base: 'box-border h-4.5 w-4.5 rounded-full border bg-base transition-all dark:bg-base',
   variants: {
     isSelected: {
-      false:
-        'border-main group-pressed:border-main dark:border-main dark:group-pressed:border-main',
-      true: 'border-[calc(var(--spacing)*1.5)] border-main group-pressed:border-main dark:border-main dark:group-pressed:border-main forced-colors:border-[Highlight]!',
+      false: 'border-main group-pressed:border-main',
+      true: 'border-[calc(var(--spacing)*1.5)] border-primary group-pressed:border-primary',
     },
     isInvalid: {
-      true: 'border-danger group-pressed:border-danger dark:border-danger dark:group-pressed:border-danger forced-colors:border-[Mark]!',
+      true: 'border-danger group-pressed:border-danger',
     },
     isDisabled: {
-      true: 'border-main dark:border-main forced-colors:border-[GrayText]!',
+      true: 'border-main dark:border-main',
     },
   },
 });
@@ -61,10 +60,7 @@ export function Radio(props: RadioProps) {
   const renderContent = (
     renderProps: RadioRenderProps & { defaultChildren: React.ReactNode }
   ) => {
-    const resolved =
-      typeof children === 'function'
-        ? children(renderProps)
-        : (children ?? renderProps.defaultChildren);
+    const resolved = resolveRenderPropsChildren(children, renderProps);
 
     return (
       <>
@@ -79,7 +75,7 @@ export function Radio(props: RadioProps) {
       {...rest}
       className={composeProps(
         props.className,
-        'group relative flex items-center gap-2 text-sm text-body transition [-webkit-tap-highlight-color:transparent] disabled:text-disabled dark:text-body dark:disabled:text-disabled forced-colors:disabled:text-[GrayText]'
+        'group relative flex items-center gap-2 text-sm text-body transition [-webkit-tap-highlight-color:transparent] disabled:text-disabled'
       )}
     >
       {renderContent}
