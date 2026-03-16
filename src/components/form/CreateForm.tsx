@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { RadioGroup } from "react-aria-components";
 import { Label } from "@/components/aria/Field";
 import { Slider } from "@/components/aria/Slider";
@@ -78,16 +78,29 @@ export function CreateForm({ onStateChange, onSubmit, isPending }: CreateFormPro
     ? colorPresets.find((p) => p.id === colorPresetId)!
     : null;
 
-  const resolved = {
+  const resolved = useMemo(() => ({
     fontFamily: customOverrides.fontFamily ?? fontPreset.fontFamily,
     fontSize: customOverrides.fontSize ?? fontSize,
     fontWeight: customOverrides.fontWeight ?? (bold ? 700 : 400),
     lineHeight: customOverrides.lineHeight ?? lineHeightPreset.value,
     foreground: customOverrides.foreground ?? colorPreset?.foreground ?? "#111111",
     background: customOverrides.background ?? colorPreset?.background ?? "#FFFFFF",
-  };
+  }), [
+    bold,
+    colorPreset?.background,
+    colorPreset?.foreground,
+    customOverrides.background,
+    customOverrides.fontFamily,
+    customOverrides.fontSize,
+    customOverrides.fontWeight,
+    customOverrides.foreground,
+    customOverrides.lineHeight,
+    fontPreset.fontFamily,
+    fontSize,
+    lineHeightPreset.value,
+  ]);
 
-  const previewState: PreviewState = {
+  const previewState: PreviewState = useMemo(() => ({
     fontFamily: resolved.fontFamily,
     fontDisplayName: fontDisplayNames[fontPresetId].displayName,
     fontSize: resolved.fontSize,
@@ -96,37 +109,40 @@ export function CreateForm({ onStateChange, onSubmit, isPending }: CreateFormPro
     fg: resolved.foreground,
     bg: resolved.background,
     nickname,
-  };
+  }), [
+    fontPresetId,
+    nickname,
+    resolved.background,
+    resolved.fontFamily,
+    resolved.fontSize,
+    resolved.fontWeight,
+    resolved.foreground,
+    resolved.lineHeight,
+  ]);
 
-  // プレビュー更新を通知
-  const notifyChange = () => {
-    // 次の tick で最新の state を反映
-    setTimeout(() => onStateChange(previewState), 0);
-  };
+  useEffect(() => {
+    onStateChange(previewState);
+  }, [onStateChange, previewState]);
 
   // 基本設定変更時: カスタム上書きをリセット
   const handleFontPresetChange = (id: string) => {
     setFontPresetId(id as FontPresetId);
     setCustomOverrides((prev) => ({ ...prev, fontFamily: undefined }));
-    notifyChange();
   };
 
   const handleFontSizeChange = (v: number) => {
     setFontSize(v);
     setCustomOverrides((prev) => ({ ...prev, fontSize: undefined }));
-    notifyChange();
   };
 
   const handleBoldChange = (v: boolean) => {
     setBold(v);
     setCustomOverrides((prev) => ({ ...prev, fontWeight: undefined }));
-    notifyChange();
   };
 
   const handleLineHeightChange = (id: string) => {
     setLineHeightPresetId(id as LineHeightPresetId);
     setCustomOverrides((prev) => ({ ...prev, lineHeight: undefined }));
-    notifyChange();
   };
 
   const handleColorPresetChange = (id: string) => {
@@ -136,12 +152,10 @@ export function CreateForm({ onStateChange, onSubmit, isPending }: CreateFormPro
       foreground: undefined,
       background: undefined,
     }));
-    notifyChange();
   };
 
   const handleNicknameChange = (v: string) => {
     setNickname(v);
-    notifyChange();
   };
 
   // 詳細設定変更
@@ -151,7 +165,6 @@ export function CreateForm({ onStateChange, onSubmit, isPending }: CreateFormPro
     if (field === "foreground" || field === "background") {
       setColorPresetId(null);
     }
-    notifyChange();
   };
 
   const handleSubmit = () => {
@@ -175,9 +188,6 @@ export function CreateForm({ onStateChange, onSubmit, isPending }: CreateFormPro
     };
     onSubmit(toCreatePayload(formState));
   };
-
-  // 初回レンダリング後にプレビュー通知
-  // useEffect は使わず、各 handler で通知する
 
   return (
     <div className="flex flex-col gap-6">
