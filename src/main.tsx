@@ -7,7 +7,6 @@ import '@/globals.css';
 import CreatePage from '@/pages/CreatePage';
 import HomePage from '@/pages/HomePage';
 import ProfilePage from '@/pages/ProfilePage';
-import DemoPageByClaude from './pages/DemoPageByClaude';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -18,7 +17,6 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/create" element={<CreatePage />} />
           <Route path="/p/:id" element={<ProfilePage />} />
         </Route>
-        <Route path="/demo" element={<DemoPageByClaude />} />
         {/* 404 */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
