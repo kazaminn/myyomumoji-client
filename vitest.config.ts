@@ -1,12 +1,15 @@
+import path from 'node:path';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
-  test: {
+  resolve: {
     alias: {
-      '@': 'src',
+      '@': path.resolve(__dirname, './src'),
     },
+  },
+  test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: "./src/test/setup.ts"
+    setupFiles: './src/test/vitest.setup.ts',
   },
 });

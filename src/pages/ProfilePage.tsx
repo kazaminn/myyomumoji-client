@@ -19,6 +19,7 @@ export default function ProfilePage() {
 
   useEffect(() => {
     if (!id) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true);
     getProfile(id)
       .then((data) => {

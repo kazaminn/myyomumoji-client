@@ -112,7 +112,6 @@ export function Slider<T extends number | number[]>({
             ) : null}
             {state.values.map((_, i) => (
               <SliderThumb
-                // eslint-disable-next-line react/no-array-index-key
                 key={i}
                 index={i}
                 aria-label={thumbLabels?.[i]}
