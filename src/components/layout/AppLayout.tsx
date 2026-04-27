@@ -1,9 +1,10 @@
 import { Moon, Monitor, Sun } from "lucide-react";
-import { Outlet } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 import { Radio, RadioGroup } from "react-aria-components";
 import { tv } from "@/lib/tv";
 import { focusRing } from "@/lib/variants";
 import { MyToastRegion } from "@/components/aria/Toast";
+import { Footer } from "@/components/layout/Footer";
 import { useDarkMode, type ThemeMode } from "@/hooks/useDarkMode";
 
 const themeRadio = tv({
@@ -55,14 +56,17 @@ export function AppLayout() {
   const { mode, setMode } = useDarkMode();
 
   return (
-    <div className="min-h-screen bg-base text-body">
+    <div className="flex min-h-screen flex-col bg-base text-body">
       <header className="flex items-center justify-between border-b border-main bg-surface px-5 py-2.5">
-        <span className="text-[15px] font-bold text-body">MyYomuMoji</span>
+        <Link to="/" className="text-[15px] font-bold text-body no-underline">
+          MyYomuMoji
+        </Link>
         <ThemeSwitch mode={mode} onModeChange={setMode} />
       </header>
-      <main>
+      <main className="flex-1">
         <Outlet />
       </main>
+      <Footer />
       <MyToastRegion />
     </div>
   );
